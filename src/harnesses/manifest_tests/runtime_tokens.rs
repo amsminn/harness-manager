@@ -76,6 +76,14 @@ fn bundled_codex_harnesses_use_harness_local_runtime_home() {
             "{} must point CODEX_HOME at the harness-local Codex home",
             spec.id
         );
+        if spec.id == "omx" {
+            let envs: BTreeMap<_, _> = spec.isolation.static_envs.iter().cloned().collect();
+            assert_eq!(
+                envs.get("OMX_AUTO_UPDATE").map(String::as_str),
+                Some("0"),
+                "omx must disable unmanaged self-update so hm owns package updates"
+            );
+        }
     }
 }
 

@@ -20,6 +20,7 @@ CODEX_HOME = "{home}/.codex"
 OMX_ROOT = "{home}/.omx"
 OMX_STATE_ROOT = "{state}/omx"
 OMX_TEAM_STATE_ROOT = "{state}/omx-team"
+OMX_AUTO_UPDATE = "0"
 
 [[isolation.seed_files]]
 path = "{home}/.codex/config.toml"
